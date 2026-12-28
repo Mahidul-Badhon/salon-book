@@ -5,6 +5,16 @@
 
 @theme inline {
   --font-sans: var(--font-manrope);
+  --color-brand-navy: #191b30;
+  --color-brand-navy-light: #292d49;
+
+  --color-brand-gold: #cb963f;
+  --color-brand-gold-light: #e2b662;
+  --color-brand-gold-dark: #8a601d;
+
+  --color-brand-surface: #f8fafc;
+  --color-brand-muted: #64748b;
+  --color-brand-border: #e2e8f0;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);

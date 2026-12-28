@@ -119,7 +119,7 @@ const Navbar = () => {
     };
 
     return (
-        <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white">
+        <header className="sticky top-0 z-50 border-b border-brand-border bg-white">
             <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
                 {/* Logo and Brand */}
@@ -166,8 +166,8 @@ const Navbar = () => {
                             }
                             className={`whitespace-nowrap text-sm font-semibold transition-colors ${
                                 isActive(link.href)
-                                    ? "text-violet-600"
-                                    : "text-zinc-600 hover:text-violet-600"
+                                    ? "text-brand-gold-dark"
+                                    : "text-zinc-600 hover:text-brand-gold-dark"
                             }`}
                         >
                             {link.name}
@@ -200,7 +200,7 @@ const Navbar = () => {
                                         alt={user.name}
                                     />
 
-                                    <AvatarFallback className="bg-violet-100 font-semibold text-violet-700">
+                                    <AvatarFallback className="bg-violet-100 font-semibold text-brand-gold-dark">
                                         {user.name.charAt(0).toUpperCase()}
                                     </AvatarFallback>
                                 </Avatar>
@@ -267,7 +267,7 @@ const Navbar = () => {
                                 href="/sign-up"
                                 className={cn(
                                     buttonVariants(),
-                                    "bg-zinc-900 text-white hover:bg-zinc-800"
+                                    "bg-brand-navy text-white hover:bg-brand-navy-light"
                                 )}
                             >
                                 Sign Up
@@ -327,15 +327,15 @@ const Navbar = () => {
                                         }
                                         className={`rounded-md px-4 py-3 text-sm font-semibold transition-colors ${
                                             isActive(link.href)
-                                                ? "bg-violet-50 text-violet-600"
-                                                : "text-zinc-600 hover:bg-zinc-100"
+                                                ? "bg-brand-gold/10 text-brand-gold-dark"
+                                                : "text-zinc-600 hover:bg-brand-navy-light"
                                         }`}
                                     >
                                         {link.name}
                                     </Link>
                                 ))}
 
-                                <div className="my-4 border-t border-zinc-200" />
+                                <div className="my-4 border-t border-brand-border" />
 
                                 {/* Mobile Authentication Section */}
                                 {isPending ? (
@@ -355,7 +355,7 @@ const Navbar = () => {
                                                     alt={user.name}
                                                 />
 
-                                                <AvatarFallback className="bg-violet-100 font-semibold text-violet-700">
+                                                <AvatarFallback className="bg-brand-gold/20 font-semibold text-brand-gold-dark">
                                                     {user.name
                                                         .charAt(0)
                                                         .toUpperCase()}
@@ -410,7 +410,7 @@ const Navbar = () => {
                                             }
                                             className={cn(
                                                 buttonVariants(),
-                                                "w-full bg-zinc-900 text-white hover:bg-zinc-800"
+                                                "w-full bg-brand-navy-light text-white hover:bg-brand-navy"
                                             )}
                                         >
                                             Sign Up
