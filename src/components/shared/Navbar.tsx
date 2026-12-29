@@ -225,6 +225,10 @@ const Navbar = () => {
                                     <p className="truncate text-xs text-zinc-500">
                                         {user.email}
                                     </p>
+
+                                    <p className="truncate text-xs text-zinc-500">
+                                        {user?.role}
+                                    </p>
                                 </div>
 
                                 <DropdownMenuSeparator />
