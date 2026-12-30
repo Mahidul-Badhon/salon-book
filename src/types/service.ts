@@ -19,6 +19,11 @@ export interface ServiceCardProps {
     service: Service;
 
 }
+export interface ServiceDetailsPageProps {
+    params: Promise<{
+        id: string;
+    }>;
+}
 
 
 export interface ExploreServicesProps {
