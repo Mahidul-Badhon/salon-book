@@ -5,167 +5,160 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import {
-    ArrowLeft,
+    House,
+    Compass,
     LogOut,
     LoaderCircle,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { adminNavigation } from "@/constants/admin-dashboard";
-
 import logo from "@/assets/logo.png";
 
-import type { AdminSidebarProps } from "@/types/dashboard";
-
+import { adminNavigation } from "@/constants/admin-dashboard";
+import { AdminSidebarProps } from "@/types/dashboard";
 
 const AdminSidebar = ({
     onNavigate,
     onLogout,
     loggingOut,
 }: AdminSidebarProps) => {
-
     const pathname = usePathname();
 
+    const isActive = (href: string) => {
+        if (href === "/dashboard/admin") {
+            return pathname === href;
+        }
+
+        return pathname === href ||
+            pathname.startsWith(`${href}/`);
+    };
+
+    const websiteLinks = [
+        {
+            name: "Home",
+            href: "/",
+            icon: House,
+        },
+        {
+            name: "Explore Services",
+            href: "/services",
+            icon: Compass,
+        },
+    ];
 
     return (
-
         <div className="flex h-full min-h-0 flex-col bg-brand-navy text-white">
 
-            {/* Dashboard Logo */}
-            <Link
-                href="/dashboard/admin"
-                onClick={onNavigate}
-                className="flex items-center gap-3 border-b border-white/10 px-6 py-6"
-            >
+            {/* Brand Section */}
+            <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-5 py-5">
 
-                <div className="relative h-11 w-11 shrink-0">
-
-                    <Image
-                        src={logo}
-                        alt="SalonBook"
-                        fill
-                        sizes="44px"
-                        className="rounded-lg object-contain"
-                    />
-
-                </div>
+                <Image
+                    src={logo}
+                    alt="SalonBook"
+                    width={40}
+                    height={40}
+                    className="size-10 rounded-lg object-contain"
+                />
 
                 <div>
-
                     <h2 className="text-xl font-extrabold">
-
-                        Salon<span className="text-brand-gold">Book</span>
-
+                        Salon
+                        <span className="text-brand-gold">
+                            Book
+                        </span>
                     </h2>
 
                     <p className="text-xs text-slate-400">
-
                         Admin Portal
-
                     </p>
-
                 </div>
+            </div>
 
-            </Link>
+            {/* Scrollable Navigation Section */}
+            <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
-
-            {/* Navigation Section */}
-            <div className="flex-1 overflow-y-auto px-4 py-6">
-
-                <p className="mb-4 px-3 text-xs font-semibold tracking-wider text-slate-400">
-
+                {/* Management Links */}
+                <p className="mb-3 px-3 text-xs font-semibold tracking-wider text-slate-400">
                     MANAGEMENT
-
                 </p>
 
-
-                <nav className="space-y-2">
-
+                <div className="space-y-1">
                     {adminNavigation.map((item) => {
-
                         const Icon = item.icon;
 
-                        const isActive =
-                            item.href === "/dashboard/admin"
-                                ? pathname === item.href
-                                : pathname === item.href ||
-                                  pathname.startsWith(`${item.href}/`);
-
-
                         return (
-
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 onClick={onNavigate}
                                 aria-current={
-                                    isActive ? "page" : undefined
+                                    isActive(item.href)
+                                        ? "page"
+                                        : undefined
                                 }
-                                className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${
-                                    isActive
+                                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                                    isActive(item.href)
                                         ? "bg-brand-gold text-brand-navy"
                                         : "text-slate-300 hover:bg-white/10 hover:text-white"
                                 }`}
                             >
-
-                                <Icon className="h-5 w-5 shrink-0" />
+                                <Icon className="size-5 shrink-0" />
 
                                 <span>{item.name}</span>
-
                             </Link>
-
                         );
-
                     })}
+                </div>
 
-                </nav>
+                {/* Divider */}
+                <div className="my-5 border-t border-white/10" />
 
-            </div>
+                {/* Website Links */}
+                <p className="mb-3 px-3 text-xs font-semibold tracking-wider text-slate-400">
+                    WEBSITE
+                </p>
 
+                <div className="space-y-1">
+                    {websiteLinks.map((item) => {
+                        const Icon = item.icon;
 
-            {/* Bottom Navigation */}
-            <div className="space-y-2 border-t border-white/10 p-4">
+                        return (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={onNavigate}
+                                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                            >
+                                <Icon className="size-5 shrink-0" />
 
-                <Link
-                    href="/"
-                    onClick={onNavigate}
-                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-                >
+                                <span>{item.name}</span>
+                            </Link>
+                        );
+                    })}
+                </div>
+            </nav>
 
-                    <ArrowLeft className="h-5 w-5" />
-
-                    Back to Website
-
-                </Link>
-
-
-                <Button
-                    variant="ghost"
+            {/* Logout Section */}
+            <div className="shrink-0 border-t border-white/10 p-3">
+                <button
+                    type="button"
                     onClick={onLogout}
                     disabled={loggingOut}
-                    className="h-12 w-full justify-start gap-3 px-3 text-slate-300 hover:bg-red-500/10 hover:text-red-400"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-
                     {loggingOut ? (
-
-                        <LoaderCircle className="h-5 w-5 animate-spin" />
-
+                        <LoaderCircle className="size-5 animate-spin" />
                     ) : (
-
-                        <LogOut className="h-5 w-5" />
-
+                        <LogOut className="size-5" />
                     )}
 
-                    {loggingOut ? "Logging out..." : "Logout"}
-
-                </Button>
-
+                    <span>
+                        {loggingOut ? "Logging out..." : "Logout"}
+                    </span>
+                </button>
             </div>
 
         </div>
-
     );
-
 };
 
 export default AdminSidebar;

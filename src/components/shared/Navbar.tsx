@@ -118,6 +118,13 @@ const Navbar = () => {
         }
     };
 
+    if (
+        pathname === "/dashboard" ||
+        pathname.startsWith("/dashboard/")
+    ) {
+        return null;
+    }
+
     return (
         <header className="sticky top-0 z-50 border-b border-brand-border bg-white">
             <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -164,11 +171,10 @@ const Navbar = () => {
                                     ? "page"
                                     : undefined
                             }
-                            className={`whitespace-nowrap text-sm font-semibold transition-colors ${
-                                isActive(link.href)
+                            className={`whitespace-nowrap text-sm font-semibold transition-colors ${isActive(link.href)
                                     ? "text-brand-gold-dark"
                                     : "text-zinc-600 hover:text-brand-gold-dark"
-                            }`}
+                                }`}
                         >
                             {link.name}
                         </Link>
@@ -329,11 +335,10 @@ const Navbar = () => {
                                                 ? "page"
                                                 : undefined
                                         }
-                                        className={`rounded-md px-4 py-3 text-sm font-semibold transition-colors ${
-                                            isActive(link.href)
+                                        className={`rounded-md px-4 py-3 text-sm font-semibold transition-colors ${isActive(link.href)
                                                 ? "bg-brand-gold/10 text-brand-gold-dark"
                                                 : "text-zinc-600 hover:bg-brand-navy-light"
-                                        }`}
+                                            }`}
                                     >
                                         {link.name}
                                     </Link>
